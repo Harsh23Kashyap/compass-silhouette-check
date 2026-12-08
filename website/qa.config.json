@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["compass-bench-prefs"],
+  "steps": [
+    {"name": "switch to the 48-column table", "actions": [{"click": "[data-table=cut_ws]"}], "expect": [{"text": ["#case-title", "cut_ws, block 0"]}]},
+    {"name": "pick block 1", "actions": [{"click": "[data-block='1']"}], "expect": [{"text": ["#case-title", "cut_ws, block 1"]}, {"text": ["#k-readout", "k 48"]}]},
+    {"name": "compare with another block", "actions": [{"select": ["#compare", "measurements_dust.csv#0"]}], "expect": [{"text": ["#case-title", "compared with dust, block 0"]}]},
+    {"name": "step through k and pause", "actions": [{"click": "#play"}, {"wait": 700}, {"click": "#pause"}], "expect": [{"text": ["#playstate", "paused"]}]},
+    {"name": "open the methods disclosure", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

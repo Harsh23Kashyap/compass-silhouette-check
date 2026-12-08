@@ -1,0 +1,21 @@
+{
+ "pairs": [
+  {"name": "light text on page", "fg": "#1c2023", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light secondary on page", "fg": "#474e53", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light muted on surface", "fg": "#565d62", "bg": "#ffffff", "kind": "text"},
+  {"name": "light text on surface", "fg": "#1c2023", "bg": "#ffffff", "kind": "text"},
+  {"name": "light brass ink on surface", "fg": "#7a5900", "bg": "#ffffff", "kind": "text"},
+  {"name": "light brass ink on page", "fg": "#7a5900", "bg": "#f2f3f1", "kind": "text"},
+  {"name": "light brass rung on surface", "fg": "#b8860b", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light rung on surface", "fg": "#80888d", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light border on surface", "fg": "#8a9196", "bg": "#ffffff", "kind": "ui"},
+  {"name": "dark text on page", "fg": "#e6e8e9", "bg": "#15181a", "kind": "text"},
+  {"name": "dark secondary on page", "fg": "#b4bbbf", "bg": "#15181a", "kind": "text"},
+  {"name": "dark muted on surface", "fg": "#9ea5aa", "bg": "#1e2225", "kind": "text"},
+  {"name": "dark text on surface", "fg": "#e6e8e9", "bg": "#1e2225", "kind": "text"},
+  {"name": "dark brass ink on surface", "fg": "#dcaa3a", "bg": "#1e2225", "kind": "text"},
+  {"name": "dark brass rung on surface", "fg": "#dcaa3a", "bg": "#1e2225", "kind": "ui"},
+  {"name": "dark rung on surface", "fg": "#7c858a", "bg": "#1e2225", "kind": "ui"},
+  {"name": "dark border on surface", "fg": "#6f777c", "bg": "#1e2225", "kind": "ui"}
+ ]
+}

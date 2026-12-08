@@ -1,0 +1,233 @@
+{
+ "n_blocks": 12,
+ "n_tables": 4,
+ "margin": 0.02,
+ "tables": {
+  "measurements_airquality.csv": {
+   "n_blocks": 3,
+   "R_d": 0.001179992302792891,
+   "R_e": -0.012466452632962513,
+   "tie_d": true,
+   "lowsil_k_is_ncol_d": 3,
+   "lowsil_k_is_ncol_e": 3,
+   "baseline_pct": 25.310628406994834,
+   "sibaco_pct": 25.215002443443137,
+   "compass_d_best_pct": 20.331017364996395,
+   "compass_e_best_pct": 20.613576215212085,
+   "per_column_pct": 20.356458301090765,
+   "ordering_holds": true
+  },
+  "measurements_cut_ws.csv": {
+   "n_blocks": 3,
+   "R_d": 0.04657825823932493,
+   "R_e": 0.016356340340390817,
+   "tie_d": false,
+   "lowsil_k_is_ncol_d": 3,
+   "lowsil_k_is_ncol_e": 3,
+   "baseline_pct": 12.217238332239603,
+   "sibaco_pct": 11.657346209196817,
+   "compass_d_best_pct": 7.648657814820827,
+   "compass_e_best_pct": 7.9251270046258915,
+   "per_column_pct": 8.238534236395655,
+   "ordering_holds": true
+  },
+  "measurements_dust.csv": {
+   "n_blocks": 3,
+   "R_d": 0.0014903233931794966,
+   "R_e": -0.10852863821195036,
+   "tie_d": true,
+   "lowsil_k_is_ncol_d": 3,
+   "lowsil_k_is_ncol_e": 3,
+   "baseline_pct": 11.175892012572232,
+   "sibaco_pct": 10.797996980363312,
+   "compass_d_best_pct": 7.306679590312282,
+   "compass_e_best_pct": 7.842247059188074,
+   "per_column_pct": 7.322804413548447,
+   "ordering_holds": true
+  },
+  "measurements_oil_detectors.csv": {
+   "n_blocks": 3,
+   "R_d": 0.0032378665902236905,
+   "R_e": -0.0865351873894425,
+   "tie_d": true,
+   "lowsil_k_is_ncol_d": 2,
+   "lowsil_k_is_ncol_e": 3,
+   "baseline_pct": 13.633358652037487,
+   "sibaco_pct": 13.41162558485152,
+   "compass_d_best_pct": 9.134612758958477,
+   "compass_e_best_pct": 10.042457623066237,
+   "per_column_pct": 9.169214630791682,
+   "ordering_holds": true
+  }
+ },
+ "verdict": "refuted: clustering beats per-column by at least the margin on at least one table",
+ "precision": {
+  "measurements_airquality.csv": {
+   "R_d_blocks": [
+    0.0009306528991568361,
+    0.00036835962178889995,
+    0.0022409643874329367
+   ],
+   "sd": 0.000960879678072326,
+   "half_width_95": 0.0023871500978361448,
+   "precise": true,
+   "lowsil_k_d": [
+    15,
+    15,
+    15
+   ],
+   "lowsil_k_e": [
+    15,
+    15,
+    15
+   ],
+   "n_columns": 15,
+   "best_k_d": [
+    12,
+    14,
+    9
+   ],
+   "lowsil_vs_best_d": [
+    0.0,
+    0.0,
+    0.00041690479937495084
+   ],
+   "lowsil_vs_best_e": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_best_vs_d_best": [
+    0.013379096843663785,
+    0.013419426686797964,
+    0.015080357709839731
+   ]
+  },
+  "measurements_cut_ws.csv": {
+   "R_d_blocks": [
+    0.045182887447580755,
+    0.04785799010556943,
+    0.0466938971648246
+   ],
+   "sd": 0.0013412952055802479,
+   "half_width_95": 0.0033322309278634088,
+   "precise": true,
+   "lowsil_k_d": [
+    48,
+    48,
+    48
+   ],
+   "lowsil_k_e": [
+    48,
+    48,
+    48
+   ],
+   "n_columns": 48,
+   "best_k_d": [
+    34,
+    30,
+    26
+   ],
+   "lowsil_vs_best_d": [
+    0.02948757869402452,
+    0.01730099799197249,
+    0.04166405958658803
+   ],
+   "lowsil_vs_best_e": [
+    0.0071508886390201365,
+    0.0630302717198592,
+    0.0003811617248152821
+   ],
+   "e_best_vs_d_best": [
+    0.05357866124753885,
+    -0.013720363066190844,
+    0.07029605584240395
+   ]
+  },
+  "measurements_dust.csv": {
+   "R_d_blocks": [
+    0.0,
+    0.0,
+    0.0044709701795384894
+   ],
+   "sd": 0.002581315836695336,
+   "half_width_95": 0.006412861560851374,
+   "precise": true,
+   "lowsil_k_d": [
+    12,
+    12,
+    12
+   ],
+   "lowsil_k_e": [
+    12,
+    12,
+    12
+   ],
+   "n_columns": 12,
+   "best_k_d": [
+    11,
+    11,
+    8
+   ],
+   "lowsil_vs_best_d": [
+    0.0011678345011678637,
+    0.0012140277470240601,
+    0.0
+   ],
+   "lowsil_vs_best_e": [
+    0.11801180832074687,
+    0.0024091785754249972,
+    0.0
+   ],
+   "e_best_vs_d_best": [
+    -0.020122272810444874,
+    0.15996151761103783,
+    0.11674199913239391
+   ]
+  },
+  "measurements_oil_detectors.csv": {
+   "R_d_blocks": [
+    0.0026497217376858545,
+    0.0026270797714857594,
+    0.004436798261499457
+   ],
+   "sd": 0.0010383670010884539,
+   "half_width_95": 0.0025796548150657742,
+   "precise": true,
+   "lowsil_k_d": [
+    8,
+    7,
+    8
+   ],
+   "lowsil_k_e": [
+    8,
+    8,
+    8
+   ],
+   "n_columns": 8,
+   "best_k_d": [
+    6,
+    5,
+    4
+   ],
+   "lowsil_vs_best_d": [
+    0.0,
+    0.0014616219827945365,
+    0.0003079542778472444
+   ],
+   "lowsil_vs_best_e": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "e_best_vs_d_best": [
+    0.12202840767505596,
+    0.057972103900442606,
+    0.11922359292067464
+   ]
+  }
+ },
+ "mechanism_d_blocks_lowsil_k_eq_ncol": 11,
+ "mechanism_e_blocks_lowsil_k_eq_ncol": 12,
+ "n_conclusive_tables": 4
+}

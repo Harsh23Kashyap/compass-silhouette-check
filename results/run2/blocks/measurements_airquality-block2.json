@@ -1,0 +1,193 @@
+{
+ "n_rows": 20000,
+ "n_columns": 15,
+ "raw_csv_bytes": 2000390,
+ "baseline": 466548,
+ "sibaco": 457775,
+ "per_column": 363156,
+ "compass_e_best": 367655,
+ "compass_e_best_k": 8,
+ "compass_e_lowsil": 367655,
+ "compass_e_lowsil_k": 15,
+ "compass_d_best": 362193,
+ "compass_d_best_k": 9,
+ "compass_d_lowsil": 362344,
+ "compass_d_lowsil_k": 15,
+ "sweeps": {
+  "compass_e": [
+   {
+    "k": 2,
+    "silhouette": 0.9978389248754777,
+    "n_groups": 2,
+    "size": 457775
+   },
+   {
+    "k": 3,
+    "silhouette": 0.7347248166237722,
+    "n_groups": 3,
+    "size": 440039
+   },
+   {
+    "k": 4,
+    "silhouette": 0.6702278065823483,
+    "n_groups": 4,
+    "size": 424803
+   },
+   {
+    "k": 5,
+    "silhouette": 0.8002523354152306,
+    "n_groups": 5,
+    "size": 381669
+   },
+   {
+    "k": 6,
+    "silhouette": 0.5834123690623267,
+    "n_groups": 6,
+    "size": 377152
+   },
+   {
+    "k": 7,
+    "silhouette": 0.726223805530242,
+    "n_groups": 7,
+    "size": 372661
+   },
+   {
+    "k": 8,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 9,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 10,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 11,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 12,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 13,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 14,
+    "silhouette": 0.6,
+    "n_groups": 8,
+    "size": 367655
+   },
+   {
+    "k": 15,
+    "silhouette": 0.0,
+    "n_groups": 8,
+    "size": 367655
+   }
+  ],
+  "compass_d": [
+   {
+    "k": 2,
+    "silhouette": 0.9302840026721297,
+    "n_groups": 2,
+    "size": 449289
+   },
+   {
+    "k": 3,
+    "silhouette": 0.7225321811747458,
+    "n_groups": 3,
+    "size": 404384
+   },
+   {
+    "k": 4,
+    "silhouette": 0.5286995957824402,
+    "n_groups": 4,
+    "size": 385235
+   },
+   {
+    "k": 5,
+    "silhouette": 0.561472347965397,
+    "n_groups": 5,
+    "size": 378445
+   },
+   {
+    "k": 6,
+    "silhouette": 0.4345644777564667,
+    "n_groups": 6,
+    "size": 368876
+   },
+   {
+    "k": 7,
+    "silhouette": 0.4784620839582671,
+    "n_groups": 7,
+    "size": 368742
+   },
+   {
+    "k": 8,
+    "silhouette": 0.47890830421035024,
+    "n_groups": 8,
+    "size": 367199
+   },
+   {
+    "k": 9,
+    "silhouette": 0.455608269111784,
+    "n_groups": 9,
+    "size": 362193
+   },
+   {
+    "k": 10,
+    "silhouette": 0.46665802808197204,
+    "n_groups": 10,
+    "size": 362344
+   },
+   {
+    "k": 11,
+    "silhouette": 0.46665802808197204,
+    "n_groups": 10,
+    "size": 362344
+   },
+   {
+    "k": 12,
+    "silhouette": 0.46665802808197204,
+    "n_groups": 10,
+    "size": 362344
+   },
+   {
+    "k": 13,
+    "silhouette": 0.46665802808197204,
+    "n_groups": 10,
+    "size": 362344
+   },
+   {
+    "k": 14,
+    "silhouette": 0.46665802808197204,
+    "n_groups": 10,
+    "size": 362344
+   },
+   {
+    "k": 15,
+    "silhouette": 0.0,
+    "n_groups": 10,
+    "size": 362344
+   }
+  ]
+ },
+ "table": "measurements_airquality.csv",
+ "block": 2,
+ "seconds": 5.2
+}

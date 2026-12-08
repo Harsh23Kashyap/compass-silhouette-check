@@ -1,0 +1,12 @@
+{"table": "measurements_oil_detectors.csv", "block": 3, "returncode": 0, "seconds": 5.825, "timed_out": false}
+{"table": "measurements_oil_detectors.csv", "block": 4, "returncode": 0, "seconds": 5.492, "timed_out": false}
+{"table": "measurements_oil_detectors.csv", "block": 5, "returncode": 0, "seconds": 5.797, "timed_out": false}
+{"table": "measurements_cut_ws.csv", "block": 0, "returncode": 0, "seconds": 34.827, "timed_out": false}
+{"table": "measurements_cut_ws.csv", "block": 1, "returncode": 0, "seconds": 37.103, "timed_out": false}
+{"table": "measurements_cut_ws.csv", "block": 2, "returncode": 0, "seconds": 34.856, "timed_out": false}
+{"table": "measurements_dust.csv", "block": 0, "returncode": 0, "seconds": 7.071, "timed_out": false}
+{"table": "measurements_dust.csv", "block": 1, "returncode": 0, "seconds": 6.702, "timed_out": false}
+{"table": "measurements_dust.csv", "block": 2, "returncode": 0, "seconds": 7.242, "timed_out": false}
+{"table": "measurements_airquality.csv", "block": 0, "returncode": 0, "seconds": 10.046, "timed_out": false}
+{"table": "measurements_airquality.csv", "block": 1, "returncode": 0, "seconds": 9.849, "timed_out": false}
+{"table": "measurements_airquality.csv", "block": 2, "returncode": 0, "seconds": 8.176, "timed_out": false}

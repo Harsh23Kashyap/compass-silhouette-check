@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Grouping sensor columns before compression: a COMPASS study</title>
+  <meta name="description" content="Does K-Means column grouping (COMPASS) pack Envmon sensor tables smaller than compressing each column on its own?">
+  <script type="module" crossorigin src="/compass-silhouette-check/assets/main-CeTD8GSq.js"></script>
+  <link rel="stylesheet" crossorigin href="/compass-silhouette-check/assets/main-CHtUA2MI.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">COMPASS column grouping, checked</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does grouping sensor columns pack them smaller than packing each column alone?</h1>
+          <h2 class="setting">What the paper showed, on its 8 full Envmon tables</h2>
+          <p>COMPASS groups a table's columns with K-Means, then compresses each group with whichever of DEFLATE, BZIP2 or LZMA gives the smallest file. The paper reports COMPASS smaller than whole-table compression (BASELINE) and the earlier two-group method (SIBACO) on all of its tables, and picks the number of groups k by the lowest average silhouette.</p>
+          <h2 class="setting">What we found, on 12 blocks of 20,000 records from 4 Envmon files</h2>
+          <p class="finding" data-claim="C1"></p>
+          <p class="control"><span class="tag">Control</span> <span data-claim="C2"></span></p>
+          <p><a class="action" href="#bench">Open the block bench</a></p>
+        </div>
+        <figure class="lead-figure" aria-labelledby="lead-cap">
+          <figcaption id="lead-cap">Saved example: measurements_airquality.csv, block 0. COMPASS-D packed size at each k; the brass rung is where the lowest-silhouette rule stopped, the dashed line is per-column size. Bars start near the smallest size, not at zero.</figcaption>
+          <div id="lead-ladder" class="ladder"></div>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: COMPASS on full Envmon tables</h2>
+          <h3>What it set out to do</h3>
+          <p>Costa, Chrysanthis, Herodotou, Costa, Stavrakis and Nicolaou ask whether a table compresses better when columns with similar content are packed together. Their measure is compressed size as a share of raw size.</p>
+          <h3>Method in plain terms</h3>
+          <p>Each column gets a signature: its values (COMPASS-D) or its Shannon entropy (COMPASS-E). K-Means splits the columns into k groups for every k from 2 to the column count. Each group is zipped with each of the three schemes and the smallest is kept. The rule for choosing k is the lowest average silhouette.</p>
+          <h3>What it reports</h3>
+          <p>COMPASS below BASELINE and SIBACO on every one of its 8 tables, and the lowest-silhouette k close to the best k for both variants. It does not compare against compressing each column on its own.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: blocks of 20,000 records, 4 of 8 files</h2>
+          <h3>Reproduced on our blocks</h3>
+          <p data-claim="C6"></p>
+          <p data-claim="C8"></p>
+          <h3>Extension on our blocks: the per-column control</h3>
+          <p data-claim="C3"></p>
+          <p data-claim="C5"></p>
+          <p>The released code sets the silhouette to zero at k equal to the column count, so when every other k scores above zero the rule picks that k. That is not the same as one group per column: K-Means can return fewer groups than k, and the bench shows how many groups each k formed. So the per-column control is close to what the rule picks, but not identical to it.</p>
+          <h3>Where our blocks differ from the paper's tables</h3>
+          <p data-claim="C7"></p>
+          <p>We read this as a difference in setup: shorter blocks, 4 of the 8 files and newer library versions. Full tables may behave differently.</p>
+          <h3>Checks on our blocks</h3>
+          <p data-claim="C9"></p>
+          <p data-claim="C10"></p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Block bench: our 12 saved blocks</h2>
+        <p class="sub">Pick a table and a block, read its sizes, step through k, compare it with another block and export what you see. Every size is a byte count saved by the run; the export carries the data hash and claim ids so the bundled checker can tie it back.</p>
+        <div class="bench-grid">
+          <div class="bench-controls">
+            <fieldset>
+              <legend>Table</legend>
+              <div id="tables" class="chips"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Block</legend>
+              <div id="blocks" class="chips"></div>
+            </fieldset>
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div class="step">
+              <p class="label" id="k-label">Step through k</p>
+              <div class="step-buttons">
+                <button id="play" type="button">Play k sweep</button>
+                <button id="pause" type="button">Pause</button>
+                <button id="reset" type="button">Reset</button>
+              </div>
+              <p id="playstate" class="muted" aria-live="polite">paused</p>
+            </div>
+            <button id="export" type="button" class="primary">Export this block as JSON</button>
+          </div>
+          <div class="bench-evidence">
+            <h3 id="case-title">Selected block</h3>
+            <div id="manifest"></div>
+            <div class="scroll-region" role="region" aria-label="k ladder for the selected block" tabindex="0">
+              <div id="ladder" class="ladder"></div>
+            </div>
+            <p id="k-readout" class="readout" aria-live="polite"></p>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">R_d by table on our blocks: mean over 3 blocks of per-column size divided by COMPASS-D size at the lowest-silhouette k, minus one, with its 95 percent interval. The dashed line is the tie margin of 2 percent.</figcaption>
+          <div class="scroll-region" role="region" aria-label="R_d chart" tabindex="0">
+            <div id="chart"></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Methods</summary>
+          <p>We reimplemented the released pipeline in Python and ran it on 3 blocks of 20,000 records from each of 4 Envmon files, 12 blocks in all, with the protocol sealed before the run. R_d compares per-column best-scheme compression with COMPASS-D at the lowest-silhouette k; a value under 2 percent counts as a tie.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p data-claim="C11"></p>
+          <p>The paper does not say which file is which of its tables, so we compare orderings and gaps, not per-table values. Only one of our tables has many columns, and it alone decides the verdict. Why COMPASS-D still wins there was not checked.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p data-claim="C4"></p>
+          <ul id="claims-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Costa C, Chrysanthis P, Herodotou H, Costa M, Stavrakis E, Nicolaou N. A Multiple Compression Approach using Attribute-based Signatures. Open Research Europe, version 2. <a href="https://doi.org/10.12688/openreseurope.19247.2">doi 10.12688/openreseurope.19247.2</a>, CC BY.</li>
+            <li>Code read: <a href="https://github.com/Rinnoco/compass_com">github.com/Rinnoco/compass_com</a>, Apache License as stated in its README.</li>
+            <li>Data: Envmon, <a href="https://doi.org/10.5281/zenodo.14751777">Envmon dataset on Zenodo</a>, CC BY. The data is numeric sensor readings; no personal text appears on this page.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer hidden>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of A Multiple Compression Approach using Attribute-based Signatures (COMPASS); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/compass-silhouette-check">Source and supplied research evidence</a></p></body>
+</html>

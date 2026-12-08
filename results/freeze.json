@@ -1,0 +1,14 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T21:59:45+0530",
+ "files": {
+  "PROTOCOL.md": "3da43bb1058d1b006d6946a2b03b90e5a1ff0f7c2f193741d07672e2f120451c",
+  "environment/pyproject.toml": "3b10d6411ef951c3cbb4d5a0f7641095a9b12e0a984cee3c4604c827c9cde1f7",
+  "environment/uv.lock": "95aca9c6b67ac80c844e3a4ebf99b91478bbbcadc646f0eca8da006ee2978267",
+  "scripts/analyze.py": "fc6408abf5767885eca7d52c1bc561ccca37ab2f3ff09992c75ec936b9ff700e",
+  "scripts/run_block.py": "8a68b69a6e7de6ba3cf6001378a4767cd26fe1552547ac30a6f10282d098b1db",
+  "scripts/run_cohort.py": "95fbb016e4df708355d3152ef2c389851ad09ce070cfc96c0a702f1da86085d5",
+  "src/compass_repro.py": "d9630eb84c808f94f13a5ad269aceef04cc876f384c237b2dcb50c624ca95ec7",
+  "tests/test_compass_repro.py": "1bad4201b1a065d36310a4e46d13308accd2f4bf352e6d1d4448d0ac658f0bf9"
+ }
+}

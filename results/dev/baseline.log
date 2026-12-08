@@ -1,0 +1,24 @@
+0 12.991
+{
+ "n_rows": 20000,
+ "n_columns": 8,
+ "raw_csv_bytes": 1241509,
+ "baseline": 189211,
+ "sibaco": 184546,
+ "per_column": 123852,
+ "compass_e_best": 144101,
+ "compass_e_best_k": 4,
+ "compass_e_lowsil": 144101,
+ "compass_e_lowsil_k": 8,
+ "compass_d_best": 123366,
+ "compass_d_best_k": 5,
+ "compass_d_lowsil": 123366,
+ "compass_d_lowsil_k": 8,
+ "table": "measurements_oil_detectors.csv",
+ "block": 0,
+ "seconds": 2.06
+}
+
+./environment/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py:572: FutureWarning: Currently, when `keep_empty_feature=False` and `strategy="constant"`, empty features are not dropped. This behaviour will change in version 1.8. Set `keep_empty_feature=True` to preserve this behaviour.
+  warnings.warn(
+

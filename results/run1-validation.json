@@ -1,0 +1,163 @@
+{
+ "validator": "validate/validate_run.py",
+ "inputs": {
+  "results/run1/blocks/measurements_airquality-block0.json": "fc8667199cd88d1f4a2e59184290e17fca8f633267cade95c691f9b2fa1742d3",
+  "results/run1/blocks/measurements_airquality-block1.json": "f719fa93ad57fa89680d58b368f138db176d5935cc3431f3dac3096b500a455c",
+  "results/run1/blocks/measurements_airquality-block2.json": "7bc21a6dc1af0adacb6f14192e27b18f6ac282e759f736b81ac8117a9717abbb",
+  "results/run1/blocks/measurements_cut_ws-block0.json": "142836070df2069847d2201b1302d805e8bd21bfb5a36a68464f6948c585fa6a",
+  "results/run1/blocks/measurements_cut_ws-block1.json": "08cb1e739655dee7972d730be0e3073e2efee40deb62aef785be3d624e3a99d3",
+  "results/run1/blocks/measurements_cut_ws-block2.json": "16fefc939d3335ba76d8e7de5e16efba2128b8cce93fe4cb496e462a1ef88962",
+  "results/run1/blocks/measurements_dust-block0.json": "89cf2e207f5c3eb0528284ca7f544c616022c728155cdc92eaf6efce6fbad3be",
+  "results/run1/blocks/measurements_dust-block1.json": "054fc610f6cbdc19f875ad818d3fe81d54abeb49314c7c4aa95571d41c67e20c",
+  "results/run1/blocks/measurements_dust-block2.json": "780cf9329216a2474708aba703b432e99e7d33bbe1367441fea330f9b71766f4",
+  "results/run1/blocks/measurements_oil_detectors-block3.json": "09ae5395008917a01be9f2579bbaea36a0544ba045e3dd7448cc23495b2f1811",
+  "results/run1/blocks/measurements_oil_detectors-block4.json": "72879dcca09121bf111d5b0e25e5670b7c9cae5fda172f4b89e86d2cb71b5451",
+  "results/run1/blocks/measurements_oil_detectors-block5.json": "609104c5c64ccef71524125af07e9c662f23e3a6daa8c14dc8b7613bdc11730b",
+  "results/run1/analysis.json": "837f542c074c34138fd0f4d060a993cdc87bf2d898f6e8d0a51f39c7d6c3ea7c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort membership equals PROTOCOL.md (12 blocks, oil_detectors 3 to 5)",
+   "ok": true,
+   "detail": "12 blocks"
+  },
+  {
+   "name": "no development-slice block (oil_detectors 0 to 2) in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every block has 20,000 rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "column counts match the tables",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-block identities (best = min sweep, lowsil k = argmin silhouette with smaller-k ties, lowsil size, k range)",
+   "ok": true,
+   "detail": "12 blocks x 2 methods"
+  },
+  {
+   "name": "analysis.json matches recomputed primary endpoint, counts and verdict",
+   "ok": true,
+   "detail": "verdict refuted; conclusive 4 of 4; mechanism D 11 of 12, E 12 of 12"
+  },
+  {
+   "name": "one receipt per block",
+   "ok": true,
+   "detail": "12 receipts"
+  },
+  {
+   "name": "progress.jsonl: 12 entries, all rc 0, none timed out",
+   "ok": true,
+   "detail": "12 entries"
+  },
+  {
+   "name": "sha256 measurements_oil_detectors.csv matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "2770ae03e7b7e9ef"
+  },
+  {
+   "name": "measurements_oil_detectors.csv block 3: raw CSV bytes, BASELINE and per-column from raw data",
+   "ok": true,
+   "detail": "raw 1251452 vs 1251452; baseline 180272 vs 180272 (0.00000%); per_column 120709 vs 120709 (0.00000%)"
+  },
+  {
+   "name": "sha256 measurements_cut_ws.csv matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "c6fef9668340617c"
+  },
+  {
+   "name": "measurements_cut_ws.csv block 0: raw CSV bytes, BASELINE and per-column from raw data",
+   "ok": true,
+   "detail": "raw 5340622 vs 5340622; baseline 657848 vs 657848 (0.00000%); per_column 459592 vs 459592 (0.00000%)"
+  },
+  {
+   "name": "sha256 measurements_dust.csv matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "fa1575299d83d029"
+  },
+  {
+   "name": "measurements_dust.csv block 0: raw CSV bytes, BASELINE and per-column from raw data",
+   "ok": true,
+   "detail": "raw 2084343 vs 2084343; baseline 241253 vs 241253 (0.00000%); per_column 186031 vs 186031 (0.00000%)"
+  },
+  {
+   "name": "sha256 measurements_airquality.csv matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "86285ae1dd0d7d16"
+  },
+  {
+   "name": "measurements_airquality.csv block 0: raw CSV bytes, BASELINE and per-column from raw data",
+   "ok": true,
+   "detail": "raw 2361273 vs 2361273; baseline 634344 vs 634344 (0.00000%); per_column 520549 vs 520549 (0.00000%)"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two sweep rows in one block",
+   "rejected": true
+  },
+  {
+   "name": "reorder: reverse per-block R_d list for one table",
+   "rejected": true
+  },
+  {
+   "name": "score change: per_column of one cut_ws block down 5 percent",
+   "rejected": true
+  },
+  {
+   "name": "score change: silhouette at k = column count set to 0.5",
+   "rejected": true
+  },
+  {
+   "name": "membership change: an oil_detectors block relabelled as development block 0",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one block dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: cut_ws tie_d set to true",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict changed to supported",
+   "rejected": true
+  },
+  {
+   "name": "label flip: table labels of two blocks swapped",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "measurements_oil_detectors.csv": 0.003237866590223737,
+   "measurements_cut_ws.csv": 0.0465782582393249,
+   "measurements_dust.csv": 0.0014903233931794861,
+   "measurements_airquality.csv": 0.0011799923027929389
+  },
+  "half_width_95": {
+   "measurements_oil_detectors.csv": 0.002579654815065666,
+   "measurements_cut_ws.csv": 0.00333223092786323,
+   "measurements_dust.csv": 0.0064128615608513295,
+   "measurements_airquality.csv": 0.002387150097836249
+  },
+  "R_e": {
+   "measurements_oil_detectors.csv": -0.0865351873894425,
+   "measurements_cut_ws.csv": 0.016356340340390796,
+   "measurements_dust.csv": -0.10852863821195036,
+   "measurements_airquality.csv": -0.012466452632962496
+  },
+  "n_conclusive_tables": 4,
+  "verdict": "refuted",
+  "mechanism_d_blocks_lowsil_k_eq_ncol": 11,
+  "mechanism_e_blocks_lowsil_k_eq_ncol": 12
+ }
+}

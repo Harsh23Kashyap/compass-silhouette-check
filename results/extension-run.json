@@ -1,0 +1,27 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_cohort.py run1",
+ "started": "2026-12-05T16:30:52Z",
+ "finished": "2026-12-05T16:46:43Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/run1/blocks/measurements_airquality-block0.json",
+  "results/run1/blocks/measurements_airquality-block1.json",
+  "results/run1/blocks/measurements_airquality-block2.json",
+  "results/run1/blocks/measurements_cut_ws-block0.json",
+  "results/run1/blocks/measurements_cut_ws-block1.json",
+  "results/run1/blocks/measurements_cut_ws-block2.json",
+  "results/run1/blocks/measurements_dust-block0.json",
+  "results/run1/blocks/measurements_dust-block1.json",
+  "results/run1/blocks/measurements_dust-block2.json",
+  "results/run1/blocks/measurements_oil_detectors-block3.json",
+  "results/run1/blocks/measurements_oil_detectors-block4.json",
+  "results/run1/blocks/measurements_oil_detectors-block5.json",
+  "results/run1/progress.jsonl",
+  "results/run1/analysis.json",
+  "results/run1/run.log"
+ ],
+ "receipts": 12,
+ "note": "started is when the command was queued; it waited on the shared heavy lock until about 16:44Z. Sum of the 12 block run times is 175 s.",
+ "primary_result": "refuted: R_d 0.0466 on measurements_cut_ws.csv (per-column 4.7 percent larger than COMPASS-D lowest-silhouette); |R_d| under 0.02 on the other 3 of 4 tables; all 4 tables precise (half-width 0.0024 to 0.0064)"
+}

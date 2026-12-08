@@ -1,0 +1,109 @@
+{
+ "n_rows": 20000,
+ "n_columns": 8,
+ "raw_csv_bytes": 1285179,
+ "baseline": 172944,
+ "sibaco": 170253,
+ "per_column": 120220,
+ "compass_e_best": 126671,
+ "compass_e_best_k": 4,
+ "compass_e_lowsil": 126671,
+ "compass_e_lowsil_k": 8,
+ "compass_d_best": 119730,
+ "compass_d_best_k": 5,
+ "compass_d_lowsil": 119905,
+ "compass_d_lowsil_k": 7,
+ "sweeps": {
+  "compass_e": [
+   {
+    "k": 2,
+    "silhouette": 0.9501631314936867,
+    "n_groups": 2,
+    "size": 170253
+   },
+   {
+    "k": 3,
+    "silhouette": 0.8696972891351724,
+    "n_groups": 3,
+    "size": 155286
+   },
+   {
+    "k": 4,
+    "silhouette": 0.75,
+    "n_groups": 4,
+    "size": 126671
+   },
+   {
+    "k": 5,
+    "silhouette": 0.75,
+    "n_groups": 4,
+    "size": 126671
+   },
+   {
+    "k": 6,
+    "silhouette": 0.75,
+    "n_groups": 4,
+    "size": 126671
+   },
+   {
+    "k": 7,
+    "silhouette": 0.75,
+    "n_groups": 4,
+    "size": 126671
+   },
+   {
+    "k": 8,
+    "silhouette": 0.0,
+    "n_groups": 4,
+    "size": 126671
+   }
+  ],
+  "compass_d": [
+   {
+    "k": 2,
+    "silhouette": 0.8707044298896351,
+    "n_groups": 2,
+    "size": 159588
+   },
+   {
+    "k": 3,
+    "silhouette": 0.5575131526197311,
+    "n_groups": 3,
+    "size": 126617
+   },
+   {
+    "k": 4,
+    "silhouette": 0.5150533046907242,
+    "n_groups": 4,
+    "size": 119772
+   },
+   {
+    "k": 5,
+    "silhouette": 0.4999982919198206,
+    "n_groups": 5,
+    "size": 119730
+   },
+   {
+    "k": 6,
+    "silhouette": 0.4999982919198206,
+    "n_groups": 5,
+    "size": 119730
+   },
+   {
+    "k": 7,
+    "silhouette": 0.0,
+    "n_groups": 6,
+    "size": 119905
+   },
+   {
+    "k": 8,
+    "silhouette": 0.0,
+    "n_groups": 5,
+    "size": 119730
+   }
+  ]
+ },
+ "table": "measurements_oil_detectors.csv",
+ "block": 4,
+ "seconds": 2.07
+}

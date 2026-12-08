@@ -1,0 +1,32 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from environment/uv.lock, no rebuild); PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONPYCACHEPREFIX pointed at an empty path so existing __pycache__ was not read, PYTHONNOUSERSITE=1; new run directory results/run2",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/.no-pycache PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/run_cohort.py run2"
+ ],
+ "compared": [
+  "blocks/*.json: every field (n_rows, n_columns, raw_csv_bytes, baseline, sibaco, per_column, compass_d/e best, best_k, lowsil, lowsil_k, sweeps[*].k/silhouette/n_groups/size)",
+  "recomputed primary endpoint R_d per table, R_e, half-widths, verdict"
+ ],
+ "n_fields_compared": 2088,
+ "n_blocks": 12,
+ "rerun_blocks_rc0": 12,
+ "excluded_fields": [
+  "seconds",
+  "receipts (contain timings)",
+  "progress.jsonl seconds"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (PROTOCOL.md Rerun tolerance)"
+ },
+ "recomputed_primary_endpoint": {
+  "measurements_oil_detectors.csv": 0.003237866590223737,
+  "measurements_cut_ws.csv": 0.0465782582393249,
+  "measurements_dust.csv": 0.0014903233931794861,
+  "measurements_airquality.csv": 0.0011799923027929389
+ },
+ "verdict": "refuted",
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}
